@@ -1,9 +1,3 @@
-<template>
-  <div class="app">
-    <Tweet />
-  </div>
-</template>
-
 <script setup>
   import { ref } from 'vue';
   import Tweet from './components/Tweet.vue';
@@ -36,8 +30,16 @@
       timestamp: "3h ago",
       message: "here is what. i plan to accomplish today: \n\n2. bark loudly. but at nothing \n7. lose my ball under the couch\n7b. politely ask the human. to get my ball\n3. immediately lose it again. under the same couch\n4. big nap. you have worked hard\n2. repeat",
     }
-]);
+  ]);
 </script>
+
+<template>
+  <div class="app">
+    <Tweet :tweet="tweets[0]" />
+    <Tweet :tweet="tweets[1]" />
+    <Tweet :tweet="tweets[2]" />
+  </div>
+</template>
 
 <style>
   body {
@@ -51,6 +53,7 @@
 
   .app {
     text-align: center;
+    padding: 20px;
   }
 
   .app-logo {
@@ -86,10 +89,6 @@
     to {
       transform: rotate(360deg);
     }
-  }
-
-  .app {
-    padding: 20px;
   }
 
   .tweet {
@@ -166,5 +165,4 @@
     justify-content: space-between;
     color: #536471;
   }
-
 </style>
